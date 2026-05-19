@@ -158,9 +158,9 @@ def demo_yukle():
         except Exception: pass
 
     demo_ogr = [
-        ("2024001","Ahmet","Yılmaz","Bilgisayar Mühendisliği"),
-        ("2024002","Fatma","Kaya",  "Elektrik-Elektronik Müh."),
-        ("2024003","Mehmet","Demir","Makine Mühendisliği"),
+        ("2024001","Ahmet","Yılmaz","Yazılım Geliştirme"),
+        ("2024002","Fatma","Kaya",  "Veri Bilimi ve Analitiği"),
+        ("2024003","Mehmet","Demir","Bilişim Sistemleri ve Teknolojileri"),
     ]
     demo_not = {
         "2024001": [(1,85,90),(2,70,75),(3,95,98),(4,80,85),(5,60,65)],
@@ -177,9 +177,6 @@ def demo_yukle():
                 try: os_.not_gir(o.id, did, v, f)
                 except Exception: pass
     basari("Demo verisi hazır. Öğrenci ID'leri 1-3.")
-
-
-# ── Ana menü ───────────────────────────────────────────────────────
 
 MENU = """
 [bold cyan]═══════════════════════════════════[/]
