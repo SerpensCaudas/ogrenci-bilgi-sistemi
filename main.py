@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
-from rich.box import box
+from rich.box import Box
 
 from database import VeritabaniYoneticisi
 from services import OgrenciServisi, DersServisi
@@ -15,7 +15,7 @@ db  = VeritabaniYoneticisi()
 os_ = OgrenciServisi(db)
 ds  = DersServisi(db)
 def baslik(metin: str):
-    console.print(Panel(f"[bold cyan]{metin}[/]", box=box.DOUBLE_EDGE))
+    console.print(Panel(f"[bold cyan]{metin}[/]", Box=Box.DOUBLE_EDGE))
 def hata(metin: str):
     console.print(f"[bold red]✗ {metin}[/]")
 def basari(metin: str):
@@ -40,7 +40,7 @@ def ogrenci_listele():
     if not liste:
         console.print("[dim]Kayıtlı öğrenci yok.[/]")
         return
-    tablo = Table(box=box.SIMPLE_HEAVY, show_footer=False)
+    tablo = Table(Box=Box.SIMPLE_HEAVY, show_footer=False)
     tablo.add_column("ID",        style="dim",        width=5,  justify="right")
     tablo.add_column("Öğr. No",   style="cyan",       width=12)
     tablo.add_column("Ad Soyad",  style="bold white", width=24)
@@ -68,7 +68,7 @@ def ders_listele():
     if not dersler:
         console.print("[dim]Kayıtlı ders yok.[/]")
         return
-    t = Table(box=box.SIMPLE_HEAVY)
+    t = Table(Box=Box.SIMPLE_HEAVY)
     t.add_column("ID",    style="dim",    width=5, justify="right")
     t.add_column("Kod",   style="cyan",   width=10)
     t.add_column("Ders Adı", style="bold white", width=32)
@@ -120,11 +120,11 @@ def transkript_goster():
         f"Geçen: [green]{veri['gecilen_ders']}[/]   "
         f"Kalan: [red]{veri['kalan_ders']}[/]"
     )
-    console.print(Panel(bilgi, title="📋 Transkript", box=box.ROUNDED))
+    console.print(Panel(bilgi, title="📋 Transkript", Box=Box.ROUNDED))
     if not veri["notlar"]:
         console.print("[dim]  Bu öğrenciye ait not bulunmuyor.[/]"); return
 
-    t = Table(box=box.SIMPLE_HEAVY, show_lines=True)
+    t = Table(Box=Box.SIMPLE_HEAVY, show_lines=True)
     t.add_column("Kod",     style="cyan",  width=10)
     t.add_column("Ders",    style="white", width=30)
     t.add_column("Kredi",   width=6,  justify="center")
